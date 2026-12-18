@@ -46,3 +46,5 @@ next-env.d.ts
 # audit / temporary
 _audit_freeapihub/
 api-websites（claude插件历史记录）.txt
+
+package-lock.json
