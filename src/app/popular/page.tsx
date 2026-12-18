@@ -1,11 +1,18 @@
-"use client";
-
-import { useMemo } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, TrendingUp, Star, Shield, Globe, Key } from "lucide-react";
-import { getAllApis } from "@/lib/data-client";
+import { getAllApis } from "@/lib/data";
 import { ApiCard } from "@/components/api-card";
 import type { ApiEntry } from "@/types";
+
+export const metadata: Metadata = {
+  title: "Popular Free APIs — Top-Ranked Public APIs by Developer Experience",
+  description:
+    "Discover the highest-rated free public APIs ranked by developer experience: no authentication required, full HTTPS encryption, and direct browser CORS support.",
+  alternates: {
+    canonical: "https://freeapihub.cc/popular",
+  },
+};
 
 function getScore(api: ApiEntry): number {
   let score = 0;
@@ -22,11 +29,9 @@ function getTier(score: number): { label: string; color: string } {
 }
 
 export default function PopularPage() {
-  const rankedApis = useMemo(() => {
-    return getAllApis()
-      .map((api) => ({ ...api, score: getScore(api) }))
-      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-  }, []);
+  const rankedApis = getAllApis()
+    .map((api) => ({ ...api, score: getScore(api) }))
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
   const topApis = rankedApis.slice(0, 50);
   const premiumApis = rankedApis.filter((a) => a.score >= 7);

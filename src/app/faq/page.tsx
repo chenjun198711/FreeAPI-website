@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "FAQ — Frequently Asked Questions",
   description: "Find answers to common questions about free public APIs, API authentication, CORS, HTTPS, and how to use FreeAPI Hub to discover and integrate APIs into your projects.",
   keywords: ["API FAQ", "free API questions", "API authentication", "CORS explained", "HTTPS API", "API integration help"],
+  alternates: {
+    canonical: "https://freeapihub.cc/faq",
+  },
 };
 
 const faqJsonLd = {

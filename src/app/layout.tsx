@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { BookmarkProvider } from "@/components/bookmark-provider";
@@ -58,9 +57,6 @@ export const metadata: Metadata = {
     title: "FreeAPI Hub — Discover Free Public APIs",
     description: "Discover 1,400+ free public APIs across 50+ categories. Browse, search, and filter to find the perfect API for your next project.",
   },
-  alternates: {
-    canonical: "https://freeapihub.cc",
-  },
 };
 
 const websiteJsonLd = {
@@ -93,6 +89,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{ __html: consentDefaultScript }}
         />
+        {/* Google AdSense verification and Auto Ads loader directly in <head> */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5297416023272291"
+          crossOrigin="anonymous"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -111,13 +113,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ConsentBanner />
           </BookmarkProvider>
         </ThemeProvider>
-        <Script
-          id="adsbygoogle-js"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5297416023272291"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

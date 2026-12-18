@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "Terms of Service for FreeAPI Hub. Read the usage terms, intellectual property notices, and disclaimers governing our free public API directory.",
+  alternates: {
+    canonical: "https://freeapihub.cc/terms",
+  },
+};
+
 export default function TermsPage() {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-16">

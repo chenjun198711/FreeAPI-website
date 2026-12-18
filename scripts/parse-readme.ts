@@ -116,8 +116,36 @@ function cleanCors(cell: string): "Yes" | "No" | "Unknown" {
   return "Unknown";
 }
 
+// Keep total static pages safely under Cloudflare Pages' 20,000-file deploy limit.
+// Each Next.js static route emits ~9 files; ~1,800 APIs => ~17,000 files total.
+const MAX_TOTAL_APIS = 1800;
+
+// Verified replacements for known stale/404 URLs in upstream entries.
+const URL_OVERRIDES: Record<string, string> = {
+  "studio-ghibli-anime": "https://ghibliapi.vercel.app/",
+  "0x-cryptocurrency": "https://0x.org/docs/",
+  "vatcomply-com-currency-exchange": "https://www.vatcomply.com/",
+  "coingecko-cryptocurrency": "https://www.coingecko.com/en/api",
+};
+
+function qualityScore(api: ApiEntry): number {
+  let score = 0;
+  if (api.https === "Yes") score += 4;
+  if (api.auth === "No") score += 3;
+  if (api.cors === "Yes") score += 2;
+  return score;
+}
+
 function parseReadme(): { apis: ApiEntry[]; categories: Category[] } {
   const content = fs.readFileSync(path.join(__dirname, "README.md"), "utf-8");
+
+  // Load previously shipped IDs so existing active URLs stay stable across updates
+  const existingPath = path.join(__dirname, "..", "data", "apis.json");
+  const existingIds = new Set<string>(
+    fs.existsSync(existingPath)
+      ? (JSON.parse(fs.readFileSync(existingPath, "utf-8")) as ApiEntry[]).map((a) => a.id)
+      : []
+  );
 
   // Extract index section to get category names and their section anchors
   const indexMatch = content.match(/## Index([\s\S]*?)<br\s*\/?>/i);
@@ -133,42 +161,33 @@ function parseReadme(): { apis: ApiEntry[]; categories: Category[] } {
   }
 
   // Split content into sections by ### headings
-  // Each category section starts with "### CategoryName"
-  const sections = content.split(/\n(?=### )/);
+  const sections = content.split(/\r?\n(?=### )/);
 
-  const apis: ApiEntry[] = [];
+  const allParsed: ApiEntry[] = [];
   const seen = new Set<string>();
 
   for (const cat of categoryList) {
-    // Find the section that matches this category
-    const section = sections.find((s) =>
-      s.startsWith(`### ${cat.name}`)
-    );
+    const section = sections.find((s) => s.startsWith(`### ${cat.name}`));
 
     if (!section) {
       console.warn(`Could not find section for: ${cat.name}`);
       continue;
     }
 
-    // Find the table within the section
     const lines = section.split(/\r?\n/);
     let inTable = false;
 
     for (const line of lines) {
-      // Detect table start
       if (line.includes("API | Description | Auth | HTTPS | CORS")) {
         inTable = true;
         continue;
       }
-      // Skip separator line
       if (inTable && line.includes("|:---")) {
         continue;
       }
-      // Stop at back-to-index link or empty line after table
       if (inTable && (line.includes("**[⬆") || line.includes("<br"))) {
         break;
       }
-      // Parse table row
       if (inTable && line.startsWith("|") && line.includes("|", 1)) {
         const cells = line
           .split("|")
@@ -181,7 +200,7 @@ function parseReadme(): { apis: ApiEntry[]; categories: Category[] } {
         const linkData = extractApiLink(nameCell);
         if (!linkData) continue;
 
-        let baseSlug = slugify(linkData.name);
+        const baseSlug = slugify(linkData.name);
         let id = baseSlug + "-" + cat.anchor;
         let counter = 1;
         while (seen.has(id)) {
@@ -190,14 +209,19 @@ function parseReadme(): { apis: ApiEntry[]; categories: Category[] } {
         }
         seen.add(id);
 
-        apis.push({
+        const resolvedUrl = URL_OVERRIDES[id] || linkData.url;
+        const resolvedHttps: "Yes" | "No" = resolvedUrl.startsWith("https://")
+          ? "Yes"
+          : cleanHttps(httpsCell);
+
+        allParsed.push({
           id,
           name: linkData.name,
           description: descCell.replace(/^"|"$/g, ""),
           auth: cleanAuth(authCell),
-          https: cleanHttps(httpsCell),
+          https: resolvedHttps,
           cors: cleanCors(corsCell),
-          url: linkData.url,
+          url: resolvedUrl,
           category: cat.name,
           categorySlug: cat.anchor,
           sponsored: false,
@@ -205,6 +229,21 @@ function parseReadme(): { apis: ApiEntry[]; categories: Category[] } {
       }
     }
   }
+
+  // Keep all existing active APIs, then fill up to MAX_TOTAL_APIS with top-quality newly added upstream APIs
+  const keptExisting = allParsed.filter((a) => existingIds.has(a.id));
+  const newlyAdded = allParsed
+    .filter((a) => !existingIds.has(a.id))
+    .sort((a, b) => qualityScore(b) - qualityScore(a) || a.name.localeCompare(b.name));
+
+  const remainingSlots = Math.max(0, MAX_TOTAL_APIS - keptExisting.length);
+  const selectedNew = newlyAdded.slice(0, remainingSlots);
+  const selectedSet = new Set([...keptExisting, ...selectedNew].map((a) => a.id));
+  const apis = allParsed.filter((a) => selectedSet.has(a.id));
+
+  console.log(
+    `Upstream total: ${allParsed.length} | Kept active existing: ${keptExisting.length} | Added high-quality new: ${selectedNew.length} | Final: ${apis.length}`
+  );
 
   const categories: Category[] = categoryList.map((cat) => {
     const count = apis.filter((a) => a.categorySlug === cat.anchor).length;

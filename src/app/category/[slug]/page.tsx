@@ -22,6 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${category.name} — ${category.count} Free Public APIs`,
     description: content.description,
     keywords: [`${category.name.toLowerCase()} APIs`, `free ${category.name.toLowerCase()} API`, `${category.name.toLowerCase()} API directory`, "public APIs", "developer tools"],
+    alternates: {
+      canonical: `https://freeapihub.cc/category/${slug}`,
+    },
   };
 }
 

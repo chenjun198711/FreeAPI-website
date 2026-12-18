@@ -1,8 +1,16 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
-import { getAllCategories } from "@/lib/data-client";
+import { getAllCategories } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "API Categories — Browse 50+ Free Public API Categories",
+  description:
+    "Explore 50+ curated categories of free public APIs, from Animals, Finance, and Weather to Machine Learning, Geocoding, and Developer Tools.",
+  alternates: {
+    canonical: "https://freeapihub.cc/categories",
+  },
+};
 
 export default function CategoriesPage() {
   const categories = getAllCategories();

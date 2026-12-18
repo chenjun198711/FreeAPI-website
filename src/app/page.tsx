@@ -1,11 +1,19 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Zap, Search, Shield, Code, BookOpen, Heart, TrendingUp } from "lucide-react";
-import { getAllCategories, getFeaturedApis } from "@/lib/data-client";
+import { getAllCategories, getFeaturedApis } from "@/lib/data";
 import { CategoryCard } from "@/components/category-card";
 import { ApiCard } from "@/components/api-card";
 import { SearchBar } from "@/components/search-bar";
+
+export const metadata: Metadata = {
+  title: "FreeAPI Hub — Discover Free Public APIs",
+  description:
+    "Discover 1,400+ free public APIs across 50+ categories. Browse, search, and filter by authentication, HTTPS, and CORS, with integration guides and developer tutorials.",
+  alternates: {
+    canonical: "https://freeapihub.cc",
+  },
+};
 
 const TAG_CHIPS = [
   { label: "REST API", query: "rest" },

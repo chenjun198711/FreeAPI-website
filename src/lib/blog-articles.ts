@@ -1,3 +1,6 @@
+import { EXTRA_BLOG_ARTICLES_1 } from "./blog-articles-extra-1";
+import { EXTRA_BLOG_ARTICLES_2 } from "./blog-articles-extra-2";
+
 export interface ArticleBlock {
   type: "heading" | "paragraph" | "code" | "list" | "quote" | "callout";
   content?: string;
@@ -18,7 +21,7 @@ export interface BlogArticle {
   content: ArticleBlock[];
 }
 
-export const BLOG_ARTICLES: BlogArticle[] = [
+export const CORE_BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "how-to-choose-the-right-api",
     title: "How to Choose the Right API for Your Project: A Developer's Decision Framework",
@@ -1301,6 +1304,12 @@ class ApiFallback:
       },
     ],
   },
+];
+
+export const BLOG_ARTICLES: BlogArticle[] = [
+  ...EXTRA_BLOG_ARTICLES_1,
+  ...EXTRA_BLOG_ARTICLES_2,
+  ...CORE_BLOG_ARTICLES,
 ];
 
 export function getArticleBySlug(slug: string): BlogArticle | undefined {

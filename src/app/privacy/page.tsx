@@ -1,7 +1,12 @@
-export const metadata = {
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Privacy Policy for FreeAPI Hub. Learn how we collect, use, and protect your data, including details about Google AdSense cookies, Google Consent Mode v2, EEA user consent, and your CCPA / GDPR rights.",
+  alternates: {
+    canonical: "https://freeapihub.cc/privacy",
+  },
 };
 
 export default function PrivacyPage() {

@@ -198,25 +198,6 @@ Content-Type: image/jpeg
 <binary JPEG, e.g. 600x400 bear photo>`,
     tips: ["Use directly in <img src=\"https://placebear.com/640/360\"> — no fetch needed"],
   },
-  "placekitten-animals": {
-    tagline: "The original placeholder-kitten service — still works after 10+ years.",
-    highlights: [
-      "GET /{width}/{height} returns a kitten photo cropped to those dimensions",
-      "Append /g/ for grayscale: /g/640/480",
-      "Pure image response, no JSON, no auth",
-    ],
-    rateLimits: "No published limit; static legacy hosting.",
-    knownIssues: [
-      "Very small photo pool — you'll see the same kittens repeatedly",
-      "Occasionally goes offline for maintenance; don't use as a critical-path image source",
-    ],
-    comparison: "Older and less reliable than placebear/placedog, but the most widely recognized placeholder service.",
-    sampleResponse: `HTTP/1.1 200 OK
-Content-Type: image/jpeg
-
-<binary JPEG, e.g. 320/240 kitten photo>`,
-    tips: ["Great for quick demos; swap to placebear or placedog if you hit downtime"],
-  },
   "placedog-animals": {
     tagline: "Placeholder dog photos with optional grayscale filter.",
     highlights: [
@@ -320,7 +301,7 @@ Content-Type: image/jpeg
   },
 
   // ───────────────────────────── Art & Design ─────────────────────────────
-  "artic-edu-art--design": {
+  "art-institute-of-chicago-art--design": {
     tagline: "The Art Institute of Chicago's public collection API — 100k+ artworks.",
     highlights: [
       "GET /artworks returns paginated artwork records with artist, date, medium",
@@ -376,7 +357,7 @@ Content-Type: image/jpeg
 }`,
     tips: ["Use ?hasImages=true on /search to filter out records without images"],
   },
-  "emoji-hub-art--design": {
+  "emojihub-art--design": {
     tagline: "Random emoji by category or group — JSON, no auth.",
     highlights: [
       "GET /api/random returns a single random emoji with name and unicode",
@@ -527,7 +508,7 @@ Content-Type: image/png
   },
 
   // ───────────────────────────── Calendar ─────────────────────────────
-  "nameday-calendar": {
+  "namedays-calendar-calendar": {
     tagline: "Nameday data for 30+ countries — RESTful, no key.",
     highlights: [
       "GET /namedays?country=us&month=7&day=20 returns names celebrated on that day",
@@ -553,7 +534,7 @@ Content-Type: image/png
 }`,
     tips: ["Fetch the whole year for a country once and cache — the data is static"],
   },
-  "isdayoff-calendar": {
+  "non-working-days-2-calendar": {
     tagline: "Working / non-working / short day lookup for Russia, CIS, USA, and more.",
     highlights: [
       "GET /api/getdate?date=20260101&cc=US returns 0 (working) or 1 (non-working)",

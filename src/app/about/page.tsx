@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "About FreeAPI Hub",
   description: "Learn about FreeAPI Hub - the most comprehensive curated directory of free public APIs. Discover our mission, how we curate APIs, and how we help developers build better applications.",
   keywords: ["about freeapi hub", "API directory", "free APIs", "API discovery", "developer tools"],
+  alternates: {
+    canonical: "https://freeapihub.cc/about",
+  },
 };
 
 export default function AboutPage() {

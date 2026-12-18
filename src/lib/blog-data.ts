@@ -8,8 +8,7 @@ export interface BlogPost {
   summary: string;
   tags: string[];
   featured: boolean;
-  externalUrl?: string;
-  internal?: boolean;
+  internal: boolean;
 }
 
 export interface BlogCategory {
@@ -19,211 +18,146 @@ export interface BlogCategory {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "top-free-ai-tools-academic-research",
-    title: "Top 7 Free AI Tools for Academic Research and Paper Discovery",
-    date: "Mar 24, 2026",
-    readTime: "7 min",
-    views: 1890,
-    category: "Academic Research",
+    slug: "understanding-cors-for-api-developers",
+    title: "Understanding CORS for API Developers: Why Browser Requests Fail and How to Fix Them",
+    date: "Dec 5, 2026",
+    readTime: "12 min",
+    views: 1420,
+    category: "API Development",
     summary:
-      "Discover the best free AI tools that help researchers find, analyze, and understand academic papers faster. From semantic search to paper summarization, these tools are transforming how research gets done.",
-    tags: ["AI tools", "academic research", "paper discovery"],
+      "A practical breakdown of Cross-Origin Resource Sharing (CORS): simple vs. preflight OPTIONS requests, credentialed headers, and how to build a clean backend proxy when a third-party API does not send CORS headers.",
+    tags: ["cors", "browser security", "api proxy", "javascript"],
     featured: true,
-    externalUrl: "https://freeapihub.com/blog/top-free-ai-tools-academic-research-paper-discovery",
+    internal: true,
   },
   {
-    slug: "top-ai-video-editing-tools-compared",
-    title: "Top AI Video Editing Tools Compared for Faster Content Creation",
-    date: "Apr 27, 2026",
-    readTime: "8 min",
-    views: 1560,
-    category: "Video Editing",
-    summary:
-      "A comprehensive comparison of AI-powered video editing tools. See which tool delivers the best results for automated editing, caption generation, and effects — all without breaking the bank.",
-    tags: ["AI tools", "video editing", "content creation"],
-    featured: true,
-    externalUrl: "https://freeapihub.com/blog/top-ai-video-editing-tools-compared",
-  },
-  {
-    slug: "detectron2-tutorial-api-object-detection",
-    title: "Detectron2 Tutorial API: Free Object Detection in Python",
-    date: "May 14, 2026",
-    readTime: "14 min",
-    views: 46,
-    category: "AI APIs",
-    summary:
-      "A practical Detectron2 tutorial API guide for object detection. Covers a free hosted endpoint, bounding boxes, instance segmentation, full Python and JavaScript code, plus real error handling.",
-    tags: ["detectron2 tutorial", "free object detection api"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/detectron2-tutorial-api-object-detection",
-  },
-  {
-    slug: "starcoder2-api-tutorial-free-ai-code-generation",
-    title: "StarCoder2 API Tutorial: Free AI Code Generation in Python & JS",
-    date: "May 13, 2026",
-    readTime: "14 min",
-    views: 45,
-    category: "AI APIs",
-    summary:
-      "Learn to use StarCoder2 via a free Hugging Face Inference API. Covers setup, prompt engineering, error handling, and complete code examples in Python and JavaScript.",
-    tags: ["starcoder2 api", "free ai code generation"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/starcoder2-api-tutorial-free-ai-code-generation",
-  },
-  {
-    slug: "musicgen-api-tutorial-python",
-    title: "MusicGen API Tutorial: Generate Free AI Music with Python",
-    date: "May 12, 2026",
+    slug: "api-caching-strategies-reduce-rate-limits",
+    title: "API Caching Strategies: Cut External API Calls by 90% with HTTP Headers, Redis, and Edge Cache",
+    date: "Dec 2, 2026",
     readTime: "13 min",
-    views: 68,
-    category: "API Development",
+    views: 1180,
+    category: "API Architecture",
     summary:
-      "A practical MusicGen API tutorial showing how to generate AI music for free using Python and JavaScript. Includes prompt tips, error handling, and sample output.",
-    tags: ["musicgen api", "free ai music generation"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/musicgen-api-tutorial-python",
+      "Learn how to stay well within free API rate limits using ETag validation, Cache-Control stale-while-revalidate, TTL memory/Redis caches, and request coalescing.",
+    tags: ["caching", "rate limits", "http headers", "performance"],
+    featured: true,
+    internal: true,
   },
   {
-    slug: "google-cloud-vision-api-tutorial",
-    title: "Google Cloud Vision API Tutorial: Build an Image Recognition App",
-    date: "May 11, 2026",
-    readTime: "16 min",
-    views: 55,
-    category: "Media APIs",
-    summary:
-      "Learn to build an image recognition app using Google Cloud Vision's free tier. Covers label detection, text extraction, and face detection with Python and JavaScript.",
-    tags: ["google cloud vision", "free image recognition api"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/google-cloud-vision-api-tutorial",
-  },
-  {
-    slug: "hugging-face-api-tutorial-free-ai-models",
-    title: "Hugging Face API Tutorial: Run Free AI Models in Python",
-    date: "May 10, 2026",
-    readTime: "14 min",
-    views: 39,
-    category: "AI APIs",
-    summary:
-      "A hands-on Hugging Face API tutorial showing how to run free AI models for text generation, sentiment analysis, and summarization with working code examples.",
-    tags: ["hugging face api", "free ai model api"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/hugging-face-api-tutorial-free-ai-models",
-  },
-  {
-    slug: "unsplash-api-tutorial-python-javascript",
-    title: "Unsplash API Tutorial: Fetch Free Royalty-Free Images in Python and JavaScript",
-    date: "May 10, 2026",
-    readTime: "14 min",
-    views: 39,
-    category: "Media APIs",
-    summary:
-      "Step-by-step Unsplash API tutorial to integrate over 3 million royalty-free images into your apps. Covers authentication, searching, random photos, and proper attribution.",
-    tags: ["unsplash api", "free image api"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/unsplash-api-tutorial-python-javascript",
-  },
-  {
-    slug: "free-news-api-tutorial-headlines-dashboard",
-    title: "Free News API Tutorial: Build a Live Headlines Dashboard",
-    date: "May 10, 2026",
-    readTime: "14 min",
-    views: 57,
-    category: "API Development",
-    summary:
-      "Uses the Hacker News Algolia API (no key needed) to fetch live headlines in Python and JavaScript. Build a working news dashboard from scratch.",
-    tags: ["free news api", "news dashboard javascript"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/free-news-api-tutorial-headlines-dashboard",
-  },
-  {
-    slug: "countries-now-api-tutorial",
-    title: "Build a Country Info Explorer Using the Countries Now API",
-    date: "May 10, 2026",
+    slug: "build-currency-converter-frankfurter-api",
+    title: "Build a Real-Time Currency Converter with the Free Frankfurter API (No API Key Required)",
+    date: "Nov 28, 2026",
     readTime: "11 min",
-    views: 60,
-    category: "API Development",
+    views: 980,
+    category: "Tutorials",
     summary:
-      "Learn how to build a country info explorer in Python using the Countries Now API. Beginner-friendly tutorial covering capitals, population data, and currency info.",
-    tags: ["countries now api", "free country data api"],
+      "Step-by-step JavaScript and Python tutorial using the open-source Frankfurter API backed by European Central Bank reference rates. Includes live conversion, historical trends, and caching.",
+    tags: ["currency api", "frankfurter api", "python tutorial", "javascript"],
     featured: false,
-    externalUrl: "https://freeapihub.com/blog/countries-now-api-tutorial-country-info-explorer",
+    internal: true,
   },
   {
-    slug: "free-currency-api-tutorial-python",
-    title: "How to Fetch Currency Exchange Rates with a Free API (Python Tutorial)",
-    date: "May 9, 2026",
+    slug: "securing-api-keys-frontend-backend-guide",
+    title: "How to Secure API Keys in Modern Web Apps: Environment Variables, Proxies, and Rotation",
+    date: "Nov 24, 2026",
     readTime: "11 min",
-    views: 110,
-    category: "API Development",
+    views: 910,
+    category: "API Security",
     summary:
-      "Uses the free Frankfurter API (no key required) with working code, error handling, and real-world use cases for currency conversion.",
-    tags: ["free currency api", "exchange rate api python"],
+      "Never leak an API key in client-side bundles or Git history again. Learn practical patterns for server-side proxies, scoped keys, secret scanning, and zero-downtime key rotation.",
+    tags: ["api security", "api keys", "backend proxy", "env variables"],
     featured: false,
-    externalUrl: "https://freeapihub.com/blog/free-currency-api-tutorial-python-exchange-rates",
+    internal: true,
   },
   {
-    slug: "free-dictionary-api-tutorial-word-lookup",
-    title: "Free Dictionary API Tutorial: Build a Word Lookup Tool in Python",
-    date: "May 8, 2026",
-    readTime: "9 min",
-    views: 148,
+    slug: "rest-vs-graphql-vs-grpc-comparison",
+    title: "REST vs GraphQL vs gRPC: Choosing the Right API Paradigm for Your Architecture",
+    date: "Nov 19, 2026",
+    readTime: "14 min",
+    views: 870,
+    category: "API Architecture",
+    summary:
+      "An engineering comparison of REST, GraphQL, and gRPC across payload efficiency, HTTP caching, type safety, browser support, and team maintenance overhead.",
+    tags: ["rest api", "graphql", "grpc", "system design"],
+    featured: false,
+    internal: true,
+  },
+  {
+    slug: "api-pagination-patterns-cursor-vs-offset",
+    title: "API Pagination Patterns Explained: Offset, Cursor, and Keyset Pagination in Practice",
+    date: "Nov 14, 2026",
+    readTime: "12 min",
+    views: 760,
+    category: "API Development",
+    summary:
+      "Why offset pagination breaks on fast-moving datasets and how cursor pagination solves missing or duplicate records. Includes reusable async iterators in JavaScript and Python.",
+    tags: ["pagination", "cursor pagination", "rest api", "backend"],
+    featured: false,
+    internal: true,
+  },
+  {
+    slug: "build-country-explorer-rest-countries-api",
+    title: "Build a Country Data Explorer Using the Free REST Countries API in JavaScript and Python",
+    date: "Nov 9, 2026",
+    readTime: "10 min",
+    views: 730,
+    category: "Tutorials",
+    summary:
+      "Use the free REST Countries v3.1 API with field filtering (?fields=) to build fast, lightweight country lookup tools covering capitals, currencies, languages, and time zones.",
+    tags: ["rest countries api", "free api tutorial", "javascript", "python"],
+    featured: false,
+    internal: true,
+  },
+  {
+    slug: "http-status-codes-api-error-handling",
+    title: "HTTP Status Codes and API Error Handling: Building Resilient Clients That Never Fail Silently",
+    date: "Nov 4, 2026",
+    readTime: "12 min",
+    views: 690,
+    category: "API Development",
+    summary:
+      "Master 2xx, 4xx, and 5xx semantics, RFC 9457 Problem Details, AbortController timeouts, structured error classes, and graceful fallbacks for third-party API outages.",
+    tags: ["http status codes", "error handling", "resilience", "api client"],
+    featured: false,
+    internal: true,
+  },
+  {
+    slug: "webhooks-vs-polling-real-time-apis",
+    title: "Webhooks vs Polling: Designing Reliable Event-Driven API Integrations",
+    date: "Oct 29, 2026",
+    readTime: "13 min",
+    views: 650,
+    category: "API Architecture",
+    summary:
+      "Compare short polling, long polling, Server-Sent Events, and webhooks. Learn how to verify HMAC signatures, enforce idempotency, and process webhook spikes with queues.",
+    tags: ["webhooks", "polling", "event driven", "hmac"],
+    featured: false,
+    internal: true,
+  },
+  {
+    slug: "testing-mocking-third-party-apis-guide",
+    title: "Testing and Mocking Third-Party APIs: Reliable Tests Without Burning Quotas",
+    date: "Oct 22, 2026",
+    readTime: "11 min",
+    views: 610,
     category: "Software Development",
     summary:
-      "Learn how to build a working word lookup tool using the free Dictionary API. No API key needed — just clean, working Python code.",
-    tags: ["free dictionary api", "word definition api"],
+      "Stop flaky CI runs caused by external API rate limits and downtime. Learn how to mock HTTP responses with MSW and Python responses, simulate 429/503 faults, and validate contracts.",
+    tags: ["api testing", "mocking", "msw", "ci cd"],
     featured: false,
-    externalUrl: "https://freeapihub.com/blog/free-dictionary-api-tutorial-word-lookup-tool",
-  },
-  {
-    slug: "build-random-quotes-generator-free-api",
-    title: "Build a Random Quotes Generator App Using a Free Quotes API",
-    date: "May 8, 2026",
-    readTime: "11 min",
-    views: 134,
-    category: "API Development",
-    summary:
-      "Covers API calls, JSON parsing, error handling, and real-world use cases — no API key required. Build a working quotes app from scratch.",
-    tags: ["free quotes api", "random quote generator"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/build-random-quotes-generator-app-free-api",
-  },
-  {
-    slug: "free-weather-api-python-tutorial",
-    title: "How to Use a Free Weather API in Python for Beginners",
-    date: "May 8, 2026",
-    readTime: "10 min",
-    views: 110,
-    category: "API Development",
-    summary:
-      "Uses the Open-Meteo API — no API key, no signup, just clean working code. Perfect beginner tutorial for working with weather data in Python.",
-    tags: ["free weather api", "open-meteo api python"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/free-weather-api-python-tutorial-beginners",
-  },
-  {
-    slug: "why-developers-use-ai-coding-tools-wrong",
-    title: "Why Most Devs Use AI Coding Tools Wrong: Build Better Software",
-    date: "Mar 24, 2026",
-    readTime: "10 min",
-    views: 820,
-    category: "Software Development",
-    summary:
-      "Most developers underutilize AI coding tools. Learn the right strategies to maximize productivity, avoid common pitfalls, and build better software with AI assistance.",
-    tags: ["ai coding tools", "developer productivity"],
-    featured: false,
-    externalUrl: "https://freeapihub.com/blog/why-developers-use-ai-coding-tools-wrong-build-better",
+    internal: true,
   },
   {
     slug: "how-to-choose-the-right-api",
     title: "How to Choose the Right API for Your Project: A Developer's Decision Framework",
     date: "Jun 10, 2026",
     readTime: "12 min",
-    views: 0,
+    views: 1350,
     category: "API Development",
     summary:
       "A practical framework for evaluating and selecting APIs. Learn how to assess documentation quality, rate limits, authentication, reliability, and total cost of ownership before committing.",
     tags: ["api selection", "developer guide", "api evaluation"],
-    featured: true,
+    featured: false,
     internal: true,
   },
   {
@@ -231,12 +165,12 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Understanding REST API Authentication: API Keys, OAuth 2.0, and JWT Compared",
     date: "Jun 8, 2026",
     readTime: "14 min",
-    views: 0,
-    category: "API Development",
+    views: 1290,
+    category: "API Security",
     summary:
       "A deep dive into the three most common API authentication methods. Learn how each works, when to use them, and see working code examples in Python and JavaScript.",
     tags: ["api authentication", "oauth", "jwt", "api keys"],
-    featured: true,
+    featured: false,
     internal: true,
   },
   {
@@ -244,7 +178,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "API Rate Limiting Best Practices: How to Handle 429 Errors Gracefully",
     date: "Jun 5, 2026",
     readTime: "11 min",
-    views: 0,
+    views: 1120,
     category: "API Development",
     summary:
       "Rate limits are a reality of working with APIs. Learn proven strategies for handling rate limits, implementing exponential backoff, and building resilient integrations.",
@@ -257,8 +191,8 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Build a Weather App with Free APIs: A Complete Step-by-Step Tutorial",
     date: "Jun 3, 2026",
     readTime: "15 min",
-    views: 0,
-    category: "API Development",
+    views: 1040,
+    category: "Tutorials",
     summary:
       "Learn to build a fully functional weather application using the free Open-Meteo API. No API key required. Includes geocoding, forecasts, and error handling in Python and JavaScript.",
     tags: ["weather api", "open-meteo", "python tutorial", "javascript"],
@@ -270,8 +204,8 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Free vs Paid APIs: When to Upgrade and What to Consider Before Paying",
     date: "Jun 1, 2026",
     readTime: "10 min",
-    views: 0,
-    category: "API Development",
+    views: 890,
+    category: "API Architecture",
     summary:
       "Free APIs are great for prototypes, but production applications need reliability. Learn the key differences, hidden costs, and decision criteria for upgrading to paid API plans.",
     tags: ["free api", "paid api", "api pricing", "production"],
@@ -280,30 +214,19 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-export const BLOG_CATEGORIES: BlogCategory[] = [
-  { name: "API Development", count: 13 },
-  { name: "Software Development", count: 4 },
-  { name: "AI APIs", count: 3 },
-  { name: "Media APIs", count: 2 },
-  { name: "Academic Research", count: 1 },
-  { name: "Video Editing", count: 1 },
-  { name: "Technology", count: 2 },
-  { name: "Web Development", count: 1 },
-];
+const categoryCounts = BLOG_POSTS.reduce<Record<string, number>>((acc, post) => {
+  acc[post.category] = (acc[post.category] || 0) + 1;
+  return acc;
+}, {});
 
-export const TRENDING_POSTS = BLOG_POSTS.sort((a, b) => b.views - a.views).slice(0, 4);
+export const BLOG_CATEGORIES: BlogCategory[] = Object.entries(categoryCounts)
+  .map(([name, count]) => ({ name, count }))
+  .sort((a, b) => b.count - a.count);
 
-export const POPULAR_TAGS = [
-  "free api tutorial",
-  "python api",
-  "javascript tutorial",
-  "ai models",
-  "object detection",
-  "image recognition",
-  "code generation",
-  "weather api",
-  "dictionary api",
-  "currency api",
-  "news api",
-  "music generation",
-];
+export const TRENDING_POSTS = [...BLOG_POSTS]
+  .sort((a, b) => b.views - a.views)
+  .slice(0, 5);
+
+export const POPULAR_TAGS = Array.from(
+  new Set(BLOG_POSTS.flatMap((post) => post.tags))
+).slice(0, 14);
